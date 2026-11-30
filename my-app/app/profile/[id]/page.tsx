@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/utils/supabase/server"
 import { cookies } from "next/headers"
@@ -6,11 +7,19 @@ import { notFound } from "next/navigation"
 
 export const instant = false
 
-export default async function ImageProfilePage({
+export default function ImageProfilePage({
   params,
 }: {
   params: Promise<{ id: string }>
 }) {
+  return (
+    <Suspense fallback={<p className="p-4">Loading profile...</p>}>
+      <ImageProfile params={params} />
+    </Suspense>
+  )
+}
+
+async function ImageProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const cookieStore = await cookies()
   const supabase = createClient(cookieStore)
