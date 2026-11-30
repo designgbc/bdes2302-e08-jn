@@ -1,6 +1,8 @@
 export const instant = false;
 
 import { createClient } from '@/utils/supabase/server'
+import { Button } from "@/components/ui/button"
+
 import { cookies } from 'next/headers'
 
 export default async function Page() {
@@ -21,17 +23,45 @@ export default async function Page() {
   }
 
   return (
-    <ul className="text-center space-y-5 py-5">
-      {images?.map((image) => (
-        <li key={image.id}>
-          <h1 className="font-bold mb-3">{image.name}</h1>
-          {image.url ? (
-            <img className="h-30 w-30 object-cover mx-auto" src={image.url} alt={image.name} />
-          ) : (
-            <p role="alert">No image URL is set for {image.name}.</p>
-          )}
-        </li>
+    <div className="mx-auto max-w-7xl space-y-4 p-4">
+      <div className="grid grid-cols-4 gap-4 border-b px-2 py-3 text-sm font-medium">
+        <div>Name</div>
+        <div className="text-center">Image</div>
+        <div>ID</div>
+        <div className="text-center">Action</div>
+      </div>
+      {images.map((image) => (
+        <div
+          key={image.id}
+          className="grid grid-cols-4 items-center gap-4 border-b px-2 py-3"
+        >
+          <div className="min-w-0 break-words font-medium">{image.name}</div>
+          <div>
+            {image.url ? (
+              <img
+                className="mx-auto h-30 w-30 object-cover"
+                src={image.url}
+                alt={image.name}
+              />
+            ) : (
+              <span>No image</span>
+            )}
+          </div>
+          <div className="min-w-0 break-all">{image.id}</div>
+          <div className="text-center">
+            <Button
+              render={<a href={`/profile/${encodeURIComponent(image.id)}`} />}
+              variant="outline"
+              className="border-orange-500 bg-orange-500 text-white hover:border-orange-600 hover:bg-orange-600 hover:text-white"
+            >
+              View Profile
+            </Button>
+          </div>
+        </div>
       ))}
-    </ul>
+      <div className="pt-2 text-center text-sm text-muted-foreground">
+        A list of images and their authors.
+      </div>
+    </div>
   )
 }
